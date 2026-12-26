@@ -1,6 +1,7 @@
 ---
 template: post.html
 title: Leverage Whatsapp like your own API!
+description: "A survey of libraries and APIs for working with WhatsApp."
 date: 2024-06-21
 authors:
   - Zhymabek Roman
@@ -8,8 +9,6 @@ tags:
   - web
   - api
   - whatsapp
-hide:
-  - toc
 ---
 
 I have collected different variations of toolkits to make communicating with Whatsapp easier without creating a business account.

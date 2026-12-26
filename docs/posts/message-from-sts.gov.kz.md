@@ -1,6 +1,7 @@
 ---
 template: post.html
 title: "Message from sts.gov.kz"
+description: "An example of a suspicious parcel delivery email, with its original headers."
 date: 2025-03-13
 authors:
   - Zhymabek Roman

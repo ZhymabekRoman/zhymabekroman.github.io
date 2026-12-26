@@ -1,13 +1,10 @@
 ---
 template: posts_list.html
+hide: [navigation, toc]
+search:
+  exclude: true
 ---
 
-# Welcome to my blog.
+# Zhymabek Roman
 
-Below is the list of all my blog posts.
-
-<style>
-    .md-nav__list {
-        display: none;
-    }
-</style>
+Notes on Linux, software development, interface design, and security.

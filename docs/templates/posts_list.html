@@ -1,17 +1,64 @@
 {% extends "main.html" %}
 
-{% block content %}
-  {{ page.content }}
-  {% for page in nav.pages|rejectattr("meta.date", "none") %}
-    {% if page.url.startswith("posts/") %}
-      <hr>
-      <h2 class="post-title"><a href="{{ page.url }}">{{ page.title }}</a></h1>
-      <span class="post-date">{{ page.meta.date.strftime("%b %d, %Y") }}</span>
-      {{ page.content.split("<!--more-->", 1)[0] }}
-      {% if page.meta.image %}
-        <div class="post-excerpt-image {{ page.meta.image.class }}"><a href="{{ page.url }}"><img src="{{ page.meta.image.src }}"/></a></div>
-      {% endif %}
-    {% endif %}
-  {% endfor %}
-{% endblock %}
+{% macro topic_id(topic) -%}
+  {{ topic|lower|replace(" & ", "-")|replace(" ", "-") }}
+{%- endmacro %}
 
+{% macro post_row(post, topic=none) %}
+  <li class="post-row">
+    <time datetime="{{ post.meta.date.isoformat() }}">{{ post.meta.date.strftime("%b %d, %Y") }}</time>
+    <div class="post-row__body">
+      <h3><a href="{{ post.url|url }}">{{ post.title|e }}</a></h3>
+      {% if post.meta.description %}<p>{{ post.meta.description|e }}</p>{% endif %}
+      {% if topic %}
+        <a class="post-row__topic" href="{{ 'posts/'|url }}#{{ topic_id(topic) }}">{{ topic|e }}</a>
+      {% endif %}
+    </div>
+  </li>
+{% endmacro %}
+
+{% block content %}
+  {% set posts = nav.items|selectattr("title", "equalto", "Posts")|first %}
+  {% set topics = posts.children|selectattr("is_section")|rejectattr("title", "equalto", "Draft")|list %}
+  <div class="post-index">
+    <header class="post-index__intro">{{ page.content }}</header>
+    <nav class="post-index__topics" aria-label="Topics">
+      <ul>
+        {% for topic in topics %}
+          <li><a href="{% if not page.meta.archive %}{{ 'posts/'|url }}{% endif %}#{{ topic_id(topic.title) }}">{{ topic.title|e }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    {% if page.meta.archive %}
+      {% for topic in topics %}
+        <section class="post-index__section" aria-labelledby="{{ topic_id(topic.title) }}">
+          <h2 id="{{ topic_id(topic.title) }}">{{ topic.title|e }}</h2>
+          <ul class="post-list">
+            {% for post in topic.children|selectattr("is_page")|selectattr("meta.date", "defined")|sort(attribute="meta.date", reverse=true) %}
+              {{ post_row(post) }}
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    {% else %}
+      {% set latest = namespace(entries=[]) %}
+      {% for topic in topics %}
+        {% for post in topic.children|selectattr("is_page")|selectattr("meta.date", "defined") %}
+          {% set latest.entries = latest.entries + [{"post": post, "topic": topic.title}] %}
+        {% endfor %}
+      {% endfor %}
+      <section class="post-index__section" aria-labelledby="latest-posts">
+        <div class="post-index__section-header">
+          <h2 id="latest-posts">Latest posts</h2>
+          <a href="{{ 'posts/'|url }}">All posts <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="post-list">
+          {% for entry in (latest.entries|sort(attribute="post.meta.date", reverse=true))[:5] %}
+            {{ post_row(entry.post, entry.topic) }}
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </div>
+{% endblock %}

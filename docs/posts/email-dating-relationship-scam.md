@@ -1,6 +1,7 @@
 ---
 template: post.html
 title: "Apparently, I have been on a dating site... lol"
+description: "A look at an unsolicited dating email and the pitch behind it."
 date: 2025-03-29
 authors:
   - Zhymabek Roman

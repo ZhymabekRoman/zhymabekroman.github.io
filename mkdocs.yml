@@ -1,5 +1,5 @@
-site_name: Zhymabek Roman's blog site
-site_description: "My thoughts, projects and etc."
+site_name: Zhymabek Roman
+site_description: "Notes on Linux, software development, interface design, and security."
 site_url: "https://zhymabekroman.github.io/"
 repo_url: "https://github.com/ZhymabekRoman/zhymabekroman.github.io"
 repo_name: "ZhymabekRoman.github.io"
@@ -7,16 +7,20 @@ repo_name: "ZhymabekRoman.github.io"
 nav:
   - Home: index.md
   - Posts:
+      - posts/index.md
       - Tech:
-          - posts/my-portable-pc-build.md
+          - Tech archive: /posts/#tech
+          - posts/my-first-portable-pc-build.md
           - posts/must-have-applications.md
           - posts/must-have-browser-extensions.md
       - Development & Design:
+          - Development & Design archive: /posts/#development-design
           - posts/whatsapp-api.md
           - posts/custom-telegram-client-api-credits.md
           - posts/transcribe-trial-reset.md
           - posts/ui-design_the-bad-and-the-good.md
-      - Security/Pentest:
+      - Security:
+          - Security archive: /posts/#security
           - posts/esxi-ransomware-without-esxi-ransomware.md
           - posts/message-from-sts.gov.kz.md
           - posts/email-dating-relationship-scam.md
@@ -28,6 +32,9 @@ nav:
 theme:
   name: "material"
   custom_dir: docs/templates
+  font:
+    text: Source Sans 3
+    code: IBM Plex Mono
   features:
     - announce.dismiss
     - content.action.edit
@@ -47,19 +54,21 @@ theme:
   palette:
     - scheme: slate
       primary: black
-      accent: violet
+      accent: deep purple
       toggle:
         icon: material/weather-sunny
-        name: Switch to dark mode
+        name: Switch to light mode
     - scheme: default
-      primary: violet
-      accent: black
+      primary: deep purple
+      accent: deep purple
       toggle:
         icon: material/weather-night
-        name: Switch to system preference
+        name: Switch to dark mode
 
 plugins:
-  - rss
+  - search
+  - rss:
+      match_path: '^(?!posts/index\.md$)'
   - annotations
   - redirects:
       redirect_maps:
@@ -67,13 +76,15 @@ plugins:
   - obsidian-bridge
 
 markdown_extensions:
+  - toc:
+      title: On this page
+      permalink: true
   - footnotes
   - admonition
   - obsidian_callouts
 
 extra_css:
   - css/custom.css
-  - css/custom-headers.css
 
 extra_javascript:
   - javascripts/yandex_metrika.js

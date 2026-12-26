@@ -1,11 +1,11 @@
 ---
 template: post.html
 title: "Custom Telegram client API credentials"
+description: "A reference for third-party Telegram clients on Android and iOS."
 date: 2023-07-17
 authors:
   - Zhymabek Roman
 tags: telegram android
-hide: [toc]
 ---
 
 There are Telegram Custom Clients API credentials.

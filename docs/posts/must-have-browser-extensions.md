@@ -1,6 +1,7 @@
 ---
 template: post.html
 title: "Must have browser extensions"
+description: "The browser extensions I use regularly on Firefox and Chromium."
 date: 2023-04-11
 authors:
   - Zhymabek Roman

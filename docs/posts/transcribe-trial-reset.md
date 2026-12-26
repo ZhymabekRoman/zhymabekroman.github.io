@@ -1,6 +1,7 @@
 ---
 template: post.html
 title: "Reset the trial version of Transcribe! on Linux (and maybe MacOS)"
+description: "A short note on Transcribe! and how it stores local settings."
 date: 2023-07-23
 authors:
   - Zhymabek Roman

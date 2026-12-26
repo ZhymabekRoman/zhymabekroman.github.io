@@ -1,12 +1,11 @@
 ---
 template: post.html
 title: List of the essential applications that you need to have
+description: "The open-source apps I reach for on Linux and Android."
 date: 2023-01-29
 authors:
   - Zhymabek Roman
 tags: applications linux android must-have essential
-hide:
-  - toc
 ---
 These are my recommended must-have applications that you should try to use (at least). Sure, tastes differ, but these apps cover most of my needs. I prefer to use FOSS, and I strive to achieve this in every way possible.
 

@@ -1,11 +1,11 @@
 ---
 template: post.html
 title: "Encrypting an ESXi estate without ever running code on ESXi"
+description: "Incident-response notes on what happened to an ESXi estate and what investigators recovered."
 date: 2026-08-11
 authors:
   - Zhymabek Roman
 tags: dfir ransomware esxi globeimposter sshfs veeam forensics ntfs incident-response
-hide: [toc]
 ---
 
 A GlobeImposter affiliate encrypted 34 virtual machine disks — 21.87 TB — across an eleven-host ESXi estate in a single evening. They never ran a single line of code on a hypervisor. No `esxcli`, no Linux ELF encryptor, no Python script dropped into `/tmp`, no `vim-cmd vmsvc/power.off` loop. The entire ESXi-ransomware detection playbook that the industry built between 2021 and 2024 would have caught precisely nothing.

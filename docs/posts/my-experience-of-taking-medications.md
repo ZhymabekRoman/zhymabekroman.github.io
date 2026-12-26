@@ -6,6 +6,8 @@ authors:
   - Zhymabek Roman
 tags: medications brintelix, lamotrigine, ferzapine
 hide: [toc]
+search:
+  exclude: true
 ---
 ...
 <!--more-->

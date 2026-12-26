@@ -1,12 +1,11 @@
 ---
 template: post.html
 title: My first portable PC build
+description: "The parts I chose for my first portable PC build."
 date: 2025-05-22
 authors:
   - Zhymabek Roman
 tags: pc linux
-hide:
-  - toc
 ---
 ## My Build
 * Case: DeepCool CH160
